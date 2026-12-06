@@ -3,9 +3,7 @@ name: Android CI
 on:
   push:
     branches: [ "master" ]
-    tags: [ "v*" ]
-  pull_request:
-    branches: [ "master" ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -21,11 +19,11 @@ jobs:
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
-      - name: Build with Gradle
-        run: ./gradlew assemble
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
 
       - name: Upload debug artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: i.am.pad-debug apk
+          name: i.am.pad-debug-apk
           path: app/build/outputs/apk/debug/*.apk
